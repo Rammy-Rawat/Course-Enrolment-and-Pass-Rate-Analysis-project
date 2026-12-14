@@ -1,0 +1,3 @@
+course_domain,enrolments,unique_students,distinction_count,pass_only_count,overall_pass_count,fail_count,withdrawn_count,completed_count,repeat_enrolments,avg_assessment_score,median_vle_clicks,mean_vle_clicks,mean_active_days,overall_pass_rate_pct,distinction_rate_pct,fail_rate_pct,withdrawal_rate_pct,completion_pass_rate_pct,repeat_rate_pct
+Social Sciences,11191,10878,1117,4682,5799,2586,2806,8385,1345,73.93,381.0,698.3,41.1,51.82,9.98,23.11,25.07,69.16,12.02
+STEM,21402,17956,1907,7679,9586,4466,7350,14052,2827,72.16,829.0,1485.4,63.0,44.79,8.91,20.87,34.34,68.22,13.21

@@ -1,0 +1,5 @@
+final_result,total_students,missing_avg_score_count,submitted_missing_score_students,total_missing_score_submissions,mean_assessments_defined,mean_submission_records,mean_submission_gap,mean_avg_score,missing_avg_score_pct
+Distinction,3024,0,0,0,9.85,8.71,1.15,88.49,0.0
+Fail,7052,1287,61,67,10.2,4.04,6.17,64.23,18.25
+Pass,12361,3,34,34,9.79,8.58,1.21,76.18,0.02
+Withdrawn,10156,5483,66,72,9.97,1.29,8.68,64.11,53.99

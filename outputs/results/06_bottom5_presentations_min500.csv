@@ -1,0 +1,6 @@
+course_code,course_name,course_domain,presentation_label,presentation_year,presentation_term,presentation_sort_key,enrolments,unique_students,distinction_count,pass_only_count,overall_pass_count,fail_count,withdrawn_count,completed_count,repeat_enrolments,avg_assessment_score,median_vle_clicks,mean_vle_clicks,mean_active_days,overall_pass_rate_pct,distinction_rate_pct,fail_rate_pct,withdrawal_rate_pct,completion_pass_rate_pct,repeat_rate_pct,course_presentation
+CCC,Applied Mathematics & Statistics (CCC),STEM,Feb-14,2014,February,201402,1936,1936,192,471,663,375,898,1038,0,62.77,452.5,975.8,45.0,34.25,9.92,19.37,46.38,63.87,0.0,CCC (Feb-14)
+DDD,Computing & IT Fundamentals (DDD),STEM,Feb-14,2014,February,201402,1228,1228,119,360,479,259,490,738,286,66.47,493.5,771.7,55.7,39.01,9.69,21.09,39.9,64.91,23.29,DDD (Feb-14)
+DDD,Computing & IT Fundamentals (DDD),STEM,Feb-13,2013,February,201302,1303,1303,54,456,510,361,432,871,276,65.81,754.0,1064.8,69.4,39.14,4.14,27.71,33.15,58.55,21.18,DDD (Feb-13)
+CCC,Applied Mathematics & Statistics (CCC),STEM,Oct-14,2014,October,201410,2498,2498,306,709,1015,406,1077,1421,235,70.22,578.5,1118.1,52.6,40.63,12.25,16.25,43.11,71.43,9.41,CCC (Oct-14)
+DDD,Computing & IT Fundamentals (DDD),STEM,Oct-13,2013,October,201310,1938,1938,98,731,829,428,681,1257,305,67.23,626.5,906.7,64.2,42.78,5.06,22.08,35.14,65.95,15.74,DDD (Oct-13)

@@ -1,0 +1,5 @@
+final_result,enrolments,zero_vle_count,mean_clicks,median_clicks,p75_clicks,mean_active_days,median_active_days,mean_clicks_per_day,zero_vle_pct
+Distinction,3024,0,2666.76,1896.0,3765.0,110.04,103.0,21.94,0.0
+Fail,7052,374,651.85,317.0,796.25,33.18,22.0,16.29,5.3
+Pass,12361,3,1921.81,1343.0,2568.0,87.04,78.0,20.46,0.02
+Withdrawn,10156,2988,313.95,89.0,373.0,16.29,7.0,12.05,29.42

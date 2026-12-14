@@ -1,0 +1,162 @@
+// ============================================================================
+// DAX Measures for OULAD Course Enrolment & Pass Rate Analysis (Power BI)
+// Recommended base table: vw_student_enrolment_master (or fact_student_enrolments)
+// Replace 'vw_student_enrolment_master' if you name your table differently.
+// ============================================================================
+
+// 1. Core Enrolment & Student Counts
+Total Enrolments =
+COUNTROWS ( 'vw_student_enrolment_master' )
+
+Unique Students =
+DISTINCTCOUNT ( 'vw_student_enrolment_master'[student_id] )
+
+Repeat Enrolments =
+CALCULATE (
+    COUNTROWS ( 'vw_student_enrolment_master' ),
+    'vw_student_enrolment_master'[is_repeat_attempt] = 1
+)
+
+Repeat Enrolment Rate % =
+DIVIDE ( [Repeat Enrolments], [Total Enrolments], 0 )
+
+
+// 2. Outcome Counts
+Distinction Count =
+CALCULATE (
+    COUNTROWS ( 'vw_student_enrolment_master' ),
+    'vw_student_enrolment_master'[final_result] = "Distinction"
+)
+
+Pass Only Count =
+CALCULATE (
+    COUNTROWS ( 'vw_student_enrolment_master' ),
+    'vw_student_enrolment_master'[final_result] = "Pass"
+)
+
+Overall Pass Count =
+CALCULATE (
+    COUNTROWS ( 'vw_student_enrolment_master' ),
+    'vw_student_enrolment_master'[is_pass_overall] = 1
+)
+
+Fail Count =
+CALCULATE (
+    COUNTROWS ( 'vw_student_enrolment_master' ),
+    'vw_student_enrolment_master'[final_result] = "Fail"
+)
+
+Withdrawn Count =
+CALCULATE (
+    COUNTROWS ( 'vw_student_enrolment_master' ),
+    'vw_student_enrolment_master'[final_result] = "Withdrawn"
+)
+
+Completed Enrolments =
+CALCULATE (
+    COUNTROWS ( 'vw_student_enrolment_master' ),
+    'vw_student_enrolment_master'[is_completed] = 1
+)
+
+
+// 3. Outcome Rates (Format as Percentage, 2 decimal places)
+Overall Pass Rate % =
+DIVIDE ( [Overall Pass Count], [Total Enrolments], 0 )
+
+Completion Pass Rate % =
+DIVIDE ( [Overall Pass Count], [Completed Enrolments], 0 )
+
+Distinction Rate % =
+DIVIDE ( [Distinction Count], [Total Enrolments], 0 )
+
+Fail Rate % =
+DIVIDE ( [Fail Count], [Total Enrolments], 0 )
+
+Withdrawal Rate % =
+DIVIDE ( [Withdrawn Count], [Total Enrolments], 0 )
+
+
+// 4. Assessment & Missing Score Measures
+Avg Assessment Score =
+AVERAGE ( 'vw_student_enrolment_master'[average_assessment_score_0_100] )
+
+Missing Avg Score Count =
+CALCULATE (
+    COUNTROWS ( 'vw_student_enrolment_master' ),
+    'vw_student_enrolment_master'[has_assessment_score] = 0
+)
+
+Missing Avg Score Rate % =
+DIVIDE ( [Missing Avg Score Count], [Total Enrolments], 0 )
+
+Total Unscored Submissions =
+SUM ( 'vw_student_enrolment_master'[assessment_submissions_missing_score] )
+
+Avg Submission Gap =
+AVERAGE ( 'vw_student_enrolment_master'[assessment_submission_gap] )
+
+
+// 5. VLE Engagement Measures
+Total VLE Clicks =
+SUM ( 'vw_student_enrolment_master'[vle_total_clicks] )
+
+Avg VLE Clicks =
+AVERAGE ( 'vw_student_enrolment_master'[vle_total_clicks] )
+
+Median VLE Clicks =
+MEDIAN ( 'vw_student_enrolment_master'[vle_total_clicks] )
+
+Avg VLE Active Days =
+AVERAGE ( 'vw_student_enrolment_master'[vle_active_days] )
+
+Median VLE Active Days =
+MEDIAN ( 'vw_student_enrolment_master'[vle_active_days] )
+
+Zero VLE Activity Count =
+CALCULATE (
+    COUNTROWS ( 'vw_student_enrolment_master' ),
+    'vw_student_enrolment_master'[vle_total_clicks] = 0
+)
+
+Zero VLE Activity % =
+DIVIDE ( [Zero VLE Activity Count], [Total Enrolments], 0 )
+
+
+// 6. Top 5 / Bottom 5 Presentation Ranking (Minimum 500 Enrolments)
+Presentation Pass Rank (Top) =
+VAR MinEnrol = 500
+VAR CurrentEnrol = [Total Enrolments]
+RETURN
+IF (
+    CurrentEnrol >= MinEnrol,
+    RANKX (
+        FILTER (
+            ALLSELECTED ( 'vw_student_enrolment_master'[course_code], 'vw_student_enrolment_master'[presentation_label] ),
+            [Total Enrolments] >= MinEnrol
+        ),
+        [Overall Pass Rate %],
+        ,
+        DESC,
+        DENSE
+    ),
+    BLANK ()
+)
+
+Presentation Pass Rank (Bottom) =
+VAR MinEnrol = 500
+VAR CurrentEnrol = [Total Enrolments]
+RETURN
+IF (
+    CurrentEnrol >= MinEnrol,
+    RANKX (
+        FILTER (
+            ALLSELECTED ( 'vw_student_enrolment_master'[course_code], 'vw_student_enrolment_master'[presentation_label] ),
+            [Total Enrolments] >= MinEnrol
+        ),
+        [Overall Pass Rate %],
+        ,
+        ASC,
+        DENSE
+    ),
+    BLANK ()
+)

@@ -1,0 +1,42 @@
+{
+  "name": "OULAD Analytics Theme",
+  "dataColors": [
+    "#1B7837",
+    "#4DAF4A",
+    "#E41A1C",
+    "#FF7F00",
+    "#2B8CBE",
+    "#756BB1",
+    "#377EB8",
+    "#666666"
+  ],
+  "background": "#F7F9FB",
+  "foreground": "#1F2937",
+  "tableAccent": "#2B8CBE",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E5E7EB" } },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "fontColor": { "solid": { "color": "#111827" } },
+            "fontSize": 12,
+            "bold": true
+          }
+        ]
+      }
+    }
+  }
+}
