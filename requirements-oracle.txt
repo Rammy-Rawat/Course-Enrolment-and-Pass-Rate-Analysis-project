@@ -1,0 +1,2 @@
+# Optional Oracle database loader dependency; does not replace requirements.txt.
+oracledb>=2.0.0
