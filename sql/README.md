@@ -45,7 +45,7 @@ This folder contains the Oracle Database version of the project's schema, stagin
 
 6. Run `03_populate_dimensions_and_fact.sql`. It replaces rows only in this project's three target dimension/fact tables using the staging contents. It commits on success and rolls back on error.
 7. Run `04_create_views.sql` to create or replace the seven reporting views.
-8. Run `05_import_validation.sql` and inspect row counts, NULL counts, duplicate checks, metadata and KPI baselines.
+8. Run `05_import_validation.sql` (or the consolidated `08_consolidated_verification.sql`) and inspect row counts, NULL counts, duplicate checks, metadata and KPI baselines.
 9. Run `06_business_analysis.sql` and `07_advanced_queries.sql` for the core and advanced analytical questions.
 
 In Oracle SQL Developer for VS Code, open a worksheet for the connected schema. Use **F5 (Execute as Script)** for a complete `.sql` file. Use **Ctrl+Enter** for a single selected statement. The extension's official guide documents these worksheet execution modes.

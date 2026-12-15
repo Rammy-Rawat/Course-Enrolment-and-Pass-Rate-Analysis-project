@@ -28,7 +28,7 @@ Across the analysed enrolment records, **31.16%** end in withdrawal and **47.20%
 - **Database:** Oracle Database 19c or later; Oracle SQL and analytic functions.
 - **Database client:** Oracle SQL Developer for VS Code.
 - **CSV loading:** `python-oracledb` (optional dependency in `requirements-oracle.txt`).
-- **Reporting:** Power BI Desktop, DAX and Power Query (M).
+- **Reporting:** Power BI Desktop, DAX and Power Query (M); **Streamlit + Plotly** (`stream.py`) for browser-based interactive analytics.
 - **Documentation/version control:** Markdown, Mermaid, Git and GitHub.
 
 ## 4. Dataset and outputs
@@ -127,7 +127,28 @@ Run the following sequence:
 
 Detailed setup, rerun and safety notes are in [Oracle SQL README](sql/README.md).
 
-### C. Power BI
+### C. Streamlit Interactive Web Dashboard
+
+An interactive three-page browser dashboard (`stream.py`) built with **Streamlit**, **Plotly**, and **Pandas** reads directly from `outputs/data/oulad_cleaned_sql_ready.csv` using project-relative paths.
+
+- **Features:**
+  - Dynamic sidebar filters for **Academic Domain**, **Module Code (`AAA`–`GGG`)**, **Academic Year**, and **Presentation**, plus a **Clear / Reset Filters** button and graceful empty-state handling.
+  - **Page 1: Executive Overview** — 6 weighted KPI cards, outcome distribution donut chart, course-wise enrolment bar chart, outcome composition stacked bar chart, and horizontal pass-rate bar chart.
+  - **Page 2: Course & Presentation Performance** — Presentation pass-rate comparison, Top 5 and Bottom 5 presentations (`>= 500` enrolment threshold), course withdrawal rates, and performance summary table.
+  - **Page 3: Student Engagement & Assessment** — Repeat attempts vs. pass rate, VLE engagement tiers vs. pass rate, average active days by outcome, missing assessment scores by outcome, and assessment score boxplots (scored enrolments only).
+- **Screenshots (Placeholders):**
+  - `docs/screenshots/streamlit_page1_executive_overview.png` *(capture after running locally if desired)*
+  - `docs/screenshots/streamlit_page2_course_presentation.png`
+  - `docs/screenshots/streamlit_page3_engagement_assessment.png`
+
+Run locally from the project root:
+
+```powershell
+pip install -r requirements-streamlit.txt
+streamlit run stream.py
+```
+
+### D. Power BI
 
 Open `powerbi/OULAD_Course_Enrolment_Analysis.pbix`. To refresh using Oracle rather than the original SQL Server source, first create the Oracle schema and views, then follow [powerbi/ORACLE_SETUP.md](powerbi/ORACLE_SETUP.md). Do not expect Refresh to work against Oracle until all Power Query sources have been repointed.
 
@@ -136,13 +157,16 @@ Open `powerbi/OULAD_Course_Enrolment_Analysis.pbix`. To refresh using Oracle rat
 ```text
 ├── OULAD_Project_Core_Master.csv
 ├── main.py
+├── stream.py                    # Interactive 3-page Streamlit + Plotly dashboard
 ├── requirements.txt
 ├── requirements-oracle.txt
+├── requirements-streamlit.txt
 ├── README.md
+├── archive/                     # Historical SQL Server validation archive
 ├── docs/
 ├── src/
 ├── notebooks/
-├── sql/                         # Oracle DDL, CSV loader, queries and views
+├── sql/                         # Oracle DDL, CSV loader, queries, views & verification
 ├── powerbi/                     # PBIX, DAX, theme and Oracle M query templates
 ├── outputs/
 │   ├── data/
